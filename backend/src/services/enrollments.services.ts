@@ -12,7 +12,6 @@ export class EnrollmentsService {
       default: {
         return await this.repository.get();
       }
-
       case 'active': {
         return await this.repository.getEnrollmentsByStatus('ACTIVE');
       }
@@ -27,8 +26,8 @@ export class EnrollmentsService {
   getAllStudentEnrollments = async (id: string | undefined) => {
     try {
       if (!id) throw new HttpError(400, 'Identificador de aluno não enviado.');
-      const studentsAndEnrollments = await this.repository.getAllStudentEnrollments(Number(id));
-      return studentsAndEnrollments;
+      const enrollmentsStudent = await this.repository.getEnrollmentsStudents(Number(id));
+      return enrollmentsStudent;
     } catch (error: any) {
       if (error.code === '') {
       }

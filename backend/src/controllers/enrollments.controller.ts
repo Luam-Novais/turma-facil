@@ -6,7 +6,7 @@ import { MonthlyFeeService } from '../services/monthlyFee.services';
 import { MonthlyFeeRepository } from '../repository/monthlyFee.repository';
 
 const repository = new EnrollmentsRepository();
-const monthlyFeService = new MonthlyFeeService(new MonthlyFeeRepository());
+const monthlyFeService = new MonthlyFeeService(new MonthlyFeeRepository(), repository);
 const service = new EnrollmentsService(repository, monthlyFeService);
 
 export class EnrollmentsController {
@@ -14,6 +14,7 @@ export class EnrollmentsController {
     try {
       const { filter } = req.query;
       const enrollments = await service.get(String(filter));
+      console.log(enrollments)
       res.status(200).json(enrollments);
     } catch (error) {
       next(error);

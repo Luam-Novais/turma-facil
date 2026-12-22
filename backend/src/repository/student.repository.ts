@@ -6,6 +6,11 @@ export default class StudentRepository {
       where: {
         id: student_id,
       },
+      include: {
+        enrollments: {
+          include: { class: true },
+        },
+      },
     });
   };
   getStudentAndEnrollments = async (student_id: number) => {
@@ -21,7 +26,18 @@ export default class StudentRepository {
     });
   };
   get = async () => {
-    return await db.student.findMany();
+    return await db.student.findMany({
+      select: {
+        id: true,
+        name: true,
+        contact_number: true,
+        date_birth: true,
+        name_responsible: true,
+      },
+      orderBy: {
+        name: 'asc',
+      },
+    });
   };
   getChildrenStudent = async () => {
     return await db.student.findMany({

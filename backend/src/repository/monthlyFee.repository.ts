@@ -1,6 +1,6 @@
 import { db } from '../config/prisma';
 import { Decimal } from '@prisma/client/runtime/client';
-import { MonthlyFee, MonthlyFeeDTO, MonthlyFeeStatus } from '../types/monthlyFee';
+import { MonthlyFeeDTO, MonthlyFeeStatus } from '../types/monthlyFee';
 import { HttpError } from '../middlewares/http.middleware';
 import { statusFieldsAvailableMonthlyFee } from '../utils/maps';
 

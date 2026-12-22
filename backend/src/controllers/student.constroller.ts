@@ -55,7 +55,7 @@ export default class StudentController {
     try {
       const { id } = req.params;
       const data = req.body as Partial<StudentDTO>;
-
+    
       if (!id) throw new HttpError(400, 'Identificador de aluno não enviado.');
       await service.update(+id, data);
       res.status(200).json({ message: 'Aluno editado com sucesso.' });

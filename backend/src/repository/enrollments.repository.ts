@@ -4,30 +4,25 @@ import { MonthlyFeeService } from '../services/monthlyFee.services';
 
 export class EnrollmentsRepository {
   get = async () => {
-    const [students, total] = await Promise.all([
-      db.enrollment.findMany({
-        include: { class: true, student: true },
-      }),
-      db.enrollment.count(),
-    ]);
-    return { students, total };
-  };
-  getAllStudentEnrollments = async (id: number) => {
     return await db.enrollment.findMany({
-      where: { student_id: id },
-      include: {
-        class: {
-          omit: { id: true },
-        },
-        student: {
-          select: {
-            name: true,
-            contact_number: true,
-          },
-        },
-      },
+      include: { class: true, student: true },
     });
   };
+  getEnrollmentsStudents = async(id: number)=>{
+    return await db.enrollment.findMany({
+      where: {student_id: id}
+    })
+  }
+  // getAllStudentEnrollments = async (id: number) => {
+  //   return await db.enrollment.findMany({
+  //     where: { student_id: id },
+  //     include: {
+  //       class: {
+  //         omit: { id: true },
+  //       },
+  //     },
+  //   });
+  // };
   getAllEnrollmentsClass = async (id: number) => {
     return await db.enrollment.findMany({ where: { class_id: id }, include: { student: true } });
   };
