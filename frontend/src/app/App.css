@@ -1,0 +1,217 @@
+@import "tailwindcss";
+
+/* ========================================
+   DARK MODE
+======================================== */
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* ========================================
+   DESIGN TOKENS
+======================================== */
+
+:root {
+  color-scheme: light;
+
+  /* Backgrounds */
+  --background: #f8f8fc;
+  --surface: #ffffff;
+  --surface-secondary: #f1f0f7;
+  --surface-hover: #eae8f2;
+
+  /* Text */
+  --foreground: #20202b;
+  --foreground-secondary: #686879;
+  --muted: #9292a3;
+
+  /* Borders */
+  --border: #e6e4ed;
+  --border-strong: #d6d3e1;
+
+  /* Highlight / Primary */
+  --primary: #7c3aed;
+  --primary-hover: #6d28d9;
+  --primary-foreground: #ffffff;
+  --primary-subtle: #f1eaff;
+  --primary-border: #d8c5ff;
+
+  /* Feedback */
+  --success: #16a34a;
+  --success-subtle: #dcfce7;
+
+  --warning: #d97706;
+  --warning-subtle: #fef3c7;
+
+  --danger: #dc2626;
+  --danger-subtle: #fee2e2;
+
+  --info: #2563eb;
+  --info-subtle: #dbeafe;
+
+  /* Other */
+  --overlay: rgb(20 16 35 / 45%);
+  --radius: 0.75rem;
+}
+
+/* ========================================
+   DARK THEME
+======================================== */
+
+.dark {
+  color-scheme: dark;
+
+  /* Backgrounds */
+  --background: #111116;
+  --surface: #191920;
+  --surface-secondary: #22222c;
+  --surface-hover: #2b2b37;
+
+  /* Text */
+  --foreground: #f4f2fa;
+  --foreground-secondary: #aaa8b9;
+  --muted: #777586;
+
+  /* Borders */
+  --border: #30303b;
+  --border-strong: #41414e;
+
+  /* Highlight / Primary */
+  --primary: #a78bfa;
+  --primary-hover: #8b5cf6;
+  --primary-foreground: #171020;
+  --primary-subtle: #2b2042;
+  --primary-border: #594080;
+
+  /* Feedback */
+  --success: #4ade80;
+  --success-subtle: #173b29;
+
+  --warning: #fbbf24;
+  --warning-subtle: #45351a;
+
+  --danger: #f87171;
+  --danger-subtle: #451f25;
+
+  --info: #60a5fa;
+  --info-subtle: #1c304b;
+
+  /* Other */
+  --overlay: rgb(0 0 0 / 65%);
+}
+
+/* ========================================
+   TAILWIND THEME MAPPING
+======================================== */
+
+@theme inline {
+  --color-background: var(--background);
+  --color-surface: var(--surface);
+  --color-surface-secondary: var(--surface-secondary);
+  --color-surface-hover: var(--surface-hover);
+
+  --color-foreground: var(--foreground);
+  --color-foreground-secondary: var(--foreground-secondary);
+  --color-muted: var(--muted);
+
+  --color-border: var(--border);
+  --color-border-strong: var(--border-strong);
+
+  --color-primary: var(--primary);
+  --color-primary-hover: var(--primary-hover);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary-subtle: var(--primary-subtle);
+  --color-primary-border: var(--primary-border);
+
+  --color-success: var(--success);
+  --color-success-subtle: var(--success-subtle);
+
+  --color-warning: var(--warning);
+  --color-warning-subtle: var(--warning-subtle);
+
+  --color-danger: var(--danger);
+  --color-danger-subtle: var(--danger-subtle);
+
+  --color-info: var(--info);
+  --color-info-subtle: var(--info-subtle);
+
+  --color-overlay: var(--overlay);
+
+  --radius-theme: var(--radius);
+}
+
+/* ========================================
+   GLOBAL STYLES
+======================================== */
+
+@layer base {
+  * {
+    border-color: var(--border);
+  }
+
+  html {
+    font-family: Inter, system-ui, sans-serif;
+    background-color: var(--background);
+  }
+
+  body {
+    margin: 0;
+    min-width: 320px;
+    min-height: 100vh;
+    background-color: var(--background);
+    color: var(--foreground);
+    transition:
+      background-color 200ms ease,
+      color 200ms ease;
+  }
+
+  button,
+  input,
+  textarea,
+  select {
+    font: inherit;
+  }
+
+  button {
+    cursor: pointer;
+  }
+
+  ::selection {
+    background-color: var(--primary);
+    color: var(--primary-foreground);
+  }
+}
+/* ========================================
+   TYPOGRAPHY - HEADINGS
+======================================== */
+
+@layer components {
+  /* Título principal da página */
+  .page-title {
+    @apply text-2xl font-bold tracking-tight text-foreground;
+  }
+
+  /* Título de seção */
+  .section-title {
+    @apply text-lg font-semibold tracking-tight text-foreground;
+  }
+
+  /* Título de cards e componentes */
+  .card-title {
+    @apply text-base font-semibold text-foreground;
+  }
+
+  /* Título de elementos menores */
+  .subsection-title {
+    @apply text-sm font-semibold text-foreground;
+  }
+
+  /* Descrição abaixo dos títulos */
+  .page-description {
+    @apply text-sm leading-relaxed text-foreground-secondary;
+  }
+
+  /* Descrição de seções */
+  .section-description {
+    @apply text-sm text-foreground-secondary;
+  }
+}
